@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-11-30T14:03:38.828830+00:00",
+  "generated_at": "2026-12-01T14:04:00.831502+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 34,
+    "verified_days": 35,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 25,
+    "stand_downs": 26,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -193,6 +193,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261124-062"
+      },
+      {
+        "date": "2026-11-30",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261130-065"
       }
     ],
     "history": [
@@ -496,6 +502,15 @@
       {
         "date": "2026-11-24",
         "bias_score": 0.0,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-11-30",
+        "bias_score": 0.09,
         "bias_label": "STAND-DOWN",
         "stand_down": true,
         "direction_verdict": "N/A",
@@ -850,21 +865,21 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261127-064",
-    "date": "2026-11-27",
-    "bias_score": "0.5",
-    "bias_label": "LEAN BULLISH",
-    "stand_down": "false",
-    "structure": "bull_put_spread",
-    "disciplined_pnl": "",
+    "record_id": "acct-20261130-065",
+    "date": "2026-11-30",
+    "bias_score": "0.09",
+    "bias_label": "STAND-DOWN",
+    "stand_down": "true",
+    "structure": "stand-down",
+    "disciplined_pnl": "0.0",
     "counterfactual_pnl": "",
-    "model_verdict": "WON",
-    "direction_verdict": "HIT",
-    "structure_verdict": "HIT",
-    "evidence_status": "PARTIAL",
-    "evidence_ref": "gmail:1a21d537bbe9b7eb",
+    "model_verdict": "STAND-DOWN",
+    "direction_verdict": "N/A",
+    "structure_verdict": "N/A",
+    "evidence_status": "VERIFIED",
+    "evidence_ref": "gmail:1a22cc5d7a235160",
     "correction_of": "",
-    "notes": "Half day (1:00 PM close). Bull Put 7180/7120 (width 60), credit target 12.0, composite +0.50, half size, sent ~9:06 ET to owner + bcc list. SPX closed 7,297.49 (+1.57 pct; range 7,211.46-7,304.10) per CNBC .SPX: direction HIT; low stayed ~31 pts above the 7180 short put, close ~117 pts above: structure HIT. PARTIAL: no fill."
+    "notes": "Composite +0.09 inside the neutral band; no trade. SPX closed 7,344.73 (+0.64 pct; range 7,304.94-7,372.70) per CNBC .SPX. 0 USD definitional."
   },
-  "diagnosis": "Execution evidence is incomplete; the model result is not included in verified statistics."
+  "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }
