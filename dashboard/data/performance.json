@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-02T14:04:10.981842+00:00",
+  "generated_at": "2026-12-03T14:03:54.197643+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 36,
+    "verified_days": 37,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 27,
+    "stand_downs": 28,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -205,6 +205,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261201-066"
+      },
+      {
+        "date": "2026-12-02",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261202-067"
       }
     ],
     "history": [
@@ -526,6 +532,15 @@
       {
         "date": "2026-12-01",
         "bias_score": 0.08,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-12-02",
+        "bias_score": 0.01,
         "bias_label": "STAND-DOWN",
         "stand_down": true,
         "direction_verdict": "N/A",
@@ -880,9 +895,9 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261201-066",
-    "date": "2026-12-01",
-    "bias_score": "0.08",
+    "record_id": "acct-20261202-067",
+    "date": "2026-12-02",
+    "bias_score": "0.01",
     "bias_label": "STAND-DOWN",
     "stand_down": "true",
     "structure": "stand-down",
@@ -892,9 +907,9 @@
     "direction_verdict": "N/A",
     "structure_verdict": "N/A",
     "evidence_status": "VERIFIED",
-    "evidence_ref": "gmail:1a231ec547e296e3",
+    "evidence_ref": "gmail:1a23712ef81a44bf",
     "correction_of": "",
-    "notes": "Composite +0.08 inside the neutral band; no trade. SPX closed 7,404.20 (+0.80 pct; range 7,350.23-7,417.36) per CNBC .SPX. 0 USD definitional."
+    "notes": "Composite +0.01 inside the neutral band; no trade. SPX closed 7,401.26 (-0.04 pct; range 7,381.75-7,427.36) per CNBC .SPX. 0 USD definitional."
   },
   "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }
