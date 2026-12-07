@@ -1,8 +1,13 @@
 """Shared synthetic data for the quant acceptance tests. No real prices."""
 import math
+import os
 import random
+import sys
 
 import pytest
+
+# Make the repository root importable so `import quant` works however pytest is started.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 
 def make_rows(n=900, seed=7, event_every=None):
