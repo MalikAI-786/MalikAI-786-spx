@@ -88,9 +88,15 @@ class FakeIB:
     def cancelOrder(self, order): self.cancelled.append(order)
 
 
-ib_async = pytest.importorskip("ib_async")
+try:
+    import ib_async  # noqa: F401
+    HAVE_IB = True
+except ImportError:
+    HAVE_IB = False
+needs_ib = pytest.mark.skipif(not HAVE_IB, reason="ib_async not installed")
 
 
+@needs_ib
 def test_place_on_paper():
     ib = FakeIB()
     r = ibkr_paper.place(ib, 4002, T.build_ticket(SIG, DAY))
@@ -100,6 +106,7 @@ def test_place_on_paper():
     assert r["status"] == "Filled" and r["fill_credit"] == r["limit_credit"] and r["max_loss_usd"] <= 5000
 
 
+@needs_ib
 @pytest.mark.parametrize("kw,port,word", [
     (dict(accounts=("U7654321",)), 4002, "paper"),
     (dict(accounts=("DU1", "U2")), 4002, "paper"),
@@ -115,6 +122,7 @@ def test_place_refuses_and_sends_nothing(kw, port, word):
     assert ib.sent == []
 
 
+@needs_ib
 def test_unfilled_is_cancelled():
     ib = FakeIB(fill=False)
     r = ibkr_paper.place(ib, 4002, T.build_ticket(SIG, DAY), fill_wait=4)
