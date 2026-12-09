@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-08T14:03:14.047315+00:00",
+  "generated_at": "2026-12-09T14:03:16.683763+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 38,
+    "verified_days": 39,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 29,
+    "stand_downs": 30,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -217,6 +217,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261204-069"
+      },
+      {
+        "date": "2026-12-08",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261208-071"
       }
     ],
     "history": [
@@ -556,6 +562,15 @@
       {
         "date": "2026-12-04",
         "bias_score": -0.2,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-12-08",
+        "bias_score": 0.09,
         "bias_label": "STAND-DOWN",
         "stand_down": true,
         "direction_verdict": "N/A",
@@ -928,21 +943,21 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261207-070",
-    "date": "2026-12-07",
-    "bias_score": "-0.33",
-    "bias_label": "LEAN BEARISH",
-    "stand_down": "false",
-    "structure": "bear_call_spread",
-    "disciplined_pnl": "",
+    "record_id": "acct-20261208-071",
+    "date": "2026-12-08",
+    "bias_score": "0.09",
+    "bias_label": "STAND-DOWN",
+    "stand_down": "true",
+    "structure": "stand-down",
+    "disciplined_pnl": "0.0",
     "counterfactual_pnl": "",
-    "model_verdict": "WON",
-    "direction_verdict": "HIT",
-    "structure_verdict": "HIT",
-    "evidence_status": "PARTIAL",
-    "evidence_ref": "gmail:1a250d235625b2fb",
+    "model_verdict": "STAND-DOWN",
+    "direction_verdict": "N/A",
+    "structure_verdict": "N/A",
+    "evidence_status": "VERIFIED",
+    "evidence_ref": "gmail:1a255f82d0601dbc",
     "correction_of": "",
-    "notes": "Bear Call 7365/7415 (width 50), credit target 10.0, composite -0.33 low conviction, half size, sent ~9:04 ET to owner + bcc list. SPX closed 7,222.54 (-1.03 pct; range 7,200.67-7,265.63) per CNBC .SPX: direction HIT; high stayed ~99 pts below the 7365 short call: structure HIT, full credit kept on hold-to-close basis. High 7,265.63 stayed below the 7,297 gap-fill stand-down level. PARTIAL: no fill."
+    "notes": "Composite +0.09 inside neutral band, day before FOMC. No trade. SPX closed 7,257.08 (+0.48 pct; range 7,204.89-7,270.10) per CNBC .SPX. 0 USD definitional."
   },
-  "diagnosis": "Execution evidence is incomplete; the model result is not included in verified statistics."
+  "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }
