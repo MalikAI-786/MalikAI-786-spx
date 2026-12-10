@@ -12,6 +12,10 @@ content file, so the email cannot drift from the ledger.
 Writes OUT_DIR/email.html (inline-CSS, table layout, safe for Gmail/Outlook)
 and OUT_DIR/email.txt (the plain-text alternative). The logo is referenced
 as cid:att0, so send the logo as the first inline attachment.
+
+Pass --no-logo as a third argument to leave the image out (the text
+wordmark stays). Use it when sending to more recipients than Gmail allows
+on a message with an attached file, so everyone gets one email.
 """
 
 from __future__ import annotations
@@ -131,7 +135,7 @@ def section(title: str, inner: str, kicker: str = "") -> str:
     )
 
 
-def render(c: dict, out: Path) -> None:
+def render(c: dict, out: Path, no_logo: bool = False) -> None:
     perf = load_perf()
     head, money_html, money_txt = money_block(perf)
     s = perf.get("summary") or {}
@@ -267,6 +271,8 @@ def render(c: dict, out: Path) -> None:
         f"Unsubscribe: reply with the word UNSUBSCRIBE, or email {OWNER} with the subject UNSUBSCRIBE SPX Morning Paper.",
     ])
 
+    if no_logo:
+        html_doc = "\n".join(l for l in html_doc.split("\n") if 'src="cid:att0"' not in l)
     out.mkdir(parents=True, exist_ok=True)
     (out / "email.html").write_text(html_doc, encoding="utf-8")
     (out / "email.txt").write_text(text, encoding="utf-8")
@@ -274,6 +280,8 @@ def render(c: dict, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--no-logo"]
+    if len(args) != 2:
         raise SystemExit(__doc__)
-    render(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2]))
+    render(json.loads(Path(args[0]).read_text(encoding="utf-8")), Path(args[1]),
+           no_logo="--no-logo" in sys.argv[1:])
