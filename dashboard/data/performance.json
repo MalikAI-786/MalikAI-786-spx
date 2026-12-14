@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-11T14:03:19.586368+00:00",
+  "generated_at": "2026-12-14T14:03:29.829057+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 41,
+    "verified_days": 42,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 32,
+    "stand_downs": 33,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -235,6 +235,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261210-073"
+      },
+      {
+        "date": "2026-12-11",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261211-074"
       }
     ],
     "history": [
@@ -601,6 +607,15 @@
       {
         "date": "2026-12-10",
         "bias_score": -0.47,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-12-11",
+        "bias_score": -0.23,
         "bias_label": "STAND-DOWN",
         "stand_down": true,
         "direction_verdict": "N/A",
@@ -973,21 +988,21 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261210-073",
-    "date": "2026-12-10",
-    "bias_score": "-0.47",
+    "record_id": "acct-20261211-074",
+    "date": "2026-12-11",
+    "bias_score": "-0.23",
     "bias_label": "STAND-DOWN",
     "stand_down": "true",
     "structure": "stand-down",
     "disciplined_pnl": "0.0",
-    "counterfactual_pnl": "1000.0",
+    "counterfactual_pnl": "",
     "model_verdict": "STAND-DOWN",
     "direction_verdict": "N/A",
     "structure_verdict": "N/A",
     "evidence_status": "VERIFIED",
-    "evidence_ref": "gmail:1a260464f934c388",
+    "evidence_ref": "gmail:1a2656b709c029e9",
     "correction_of": "",
-    "notes": "CPI-day binary-event gate (8:30 ET; in line with forecast). Composite -0.47 would have been LEAN BEARISH on an ordinary day. No trade. SPX closed 7,046.57 (-3.00 pct; range 7,038.67-7,266.13) per CNBC .SPX. Counterfactual: a +1 sigma bear call (short ~7285, open ~7187, VIX 22.00) would have held; 1000 USD synthetic at 20 pct of a 50-pt width. Disciplined 0 USD. Sent in two bcc batches (ids 1a260464f934c388, 1a260475f9bd130d)."
+    "notes": "Composite -0.23 inside neutral band after the 3 pct CPI-day drop. No trade. SPX closed 7,066.17 (+0.28 pct; range 7,029.13-7,124.74) per CNBC .SPX. 0 USD definitional. First single-send edition to the full list."
   },
   "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }

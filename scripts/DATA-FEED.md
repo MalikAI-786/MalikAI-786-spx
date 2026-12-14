@@ -11,7 +11,7 @@ about 20 credits, in one request:
   {"provider": "cnbc-com", "capability": "news/quotes",
    "options": {"symbols": [".SPX", ".VIX", "US10Y", ".N225", ".HSI", ".GDAXI", ".FTSE", "@CL.1"]}},
   {"provider": "cmegroup-com", "capability": "fomc-rate-probabilities/futures_quotes",
-   "options": {"product_id": 133, "limit": 1}},
+   "options": {"product_id": 133, "limit": 3}},
   {"provider": "forexfactory-com", "capability": "economic-calendar/list_events",
    "options": {"currencies": ["USD"], "date": "<YYYY-MM-DD today>", "impacts": ["high"], "view": "day"}},
   {"provider": "cmegroup-com", "capability": "fomc-rate-probabilities/fedwatch_meetings",
@@ -25,7 +25,7 @@ about 20 credits, in one request:
 |---|---|---|
 | Prior SPX close (scoring yesterday, strikes) | `.SPX` `last_value` (before the open) | CNBC has no date. Check that `last_time` shows the prior session's date. |
 | VIX for sigma | `.VIX` `last_value` | Prior close before 9:30. |
-| Futures bucket | ES front month `percentage_change`, `last`, `prior_settle` | Quotes are 10 minutes delayed. ES is not on CNBC, so use the CME call. |
+| Futures bucket | ES contract with `is_front_month: true`, then its `percentage_change`, `last`, `prior_settle` | Quotes are 10 minutes delayed. ES is not on CNBC, so use the CME call. Ask for 3 contracts and pick the front month: after the December roll the first contract listed is no longer the front month. Check `updated` is today; a Monday before the overnight session is reported can return Friday's close, which is not a pre-market move. |
 | International bucket | `.N225`, `.HSI`, `.GDAXI`, `.FTSE` `change_percent` | Check `last_time`. An index printed with an old date or "UNCH" counts as partial coverage. |
 | Macro bucket and binary gate | ForexFactory `events[]` `name`, `datetime_utc`, `forecast`, `previous` | Times are UTC; convert to ET. |
 | Rates context | `US10Y` `last_value` (percent) | |
