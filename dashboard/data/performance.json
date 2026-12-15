@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-14T14:03:29.829057+00:00",
+  "generated_at": "2026-12-15T14:02:57.731384+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 42,
+    "verified_days": 43,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 33,
+    "stand_downs": 34,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -241,6 +241,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261211-074"
+      },
+      {
+        "date": "2026-12-14",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261214-075"
       }
     ],
     "history": [
@@ -621,6 +627,15 @@
         "direction_verdict": "N/A",
         "structure_verdict": "N/A",
         "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-12-14",
+        "bias_score": -0.02,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
       }
     ],
     "coverage_note": "Historical backfill is incomplete; cumulative figures include VERIFIED evidence rows only and are not yet the full published-email history."
@@ -988,9 +1003,9 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261211-074",
-    "date": "2026-12-11",
-    "bias_score": "-0.23",
+    "record_id": "acct-20261214-075",
+    "date": "2026-12-14",
+    "bias_score": "-0.02",
     "bias_label": "STAND-DOWN",
     "stand_down": "true",
     "structure": "stand-down",
@@ -1000,9 +1015,9 @@
     "direction_verdict": "N/A",
     "structure_verdict": "N/A",
     "evidence_status": "VERIFIED",
-    "evidence_ref": "gmail:1a2656b709c029e9",
+    "evidence_ref": "gmail:1a274de99b5a6c81",
     "correction_of": "",
-    "notes": "Composite -0.23 inside neutral band after the 3 pct CPI-day drop. No trade. SPX closed 7,066.17 (+0.28 pct; range 7,029.13-7,124.74) per CNBC .SPX. 0 USD definitional. First single-send edition to the full list."
+    "notes": "Composite -0.02 inside neutral band; futures feed stale (Friday close only), futures bucket scored 0. No trade. SPX closed 6,984.58 (-1.17 pct; range 6,983.69-7,126.60) per CNBC .SPX. 0 USD definitional."
   },
   "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }
