@@ -1,11 +1,11 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "bias_label": "STAND-DOWN",
- "bias_score": 0.07,
+ "bias_score": 0.09,
  "stand_down": true,
  "structure": null,
  "short_strike": null,
  "long_strike": null,
  "credit_target": null,
- "evidence_ref": "gmail:1a27a04a9fd6f88a"
+ "evidence_ref": "gmail:1a27f2b213de4750"
 }
