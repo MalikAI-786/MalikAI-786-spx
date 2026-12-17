@@ -1,11 +1,11 @@
 {
- "date": "2026-12-16",
- "bias_label": "STAND-DOWN",
- "bias_score": 0.09,
- "stand_down": true,
- "structure": null,
- "short_strike": null,
- "long_strike": null,
- "credit_target": null,
- "evidence_ref": "gmail:1a27f2b213de4750"
+ "date": "2026-12-17",
+ "bias_label": "LEAN BULLISH",
+ "bias_score": 0.38,
+ "stand_down": false,
+ "structure": "bull_put_spread",
+ "short_strike": 6970,
+ "long_strike": 6920,
+ "credit_target": 10.0,
+ "evidence_ref": "gmail:1a28451db0e765cb"
 }
