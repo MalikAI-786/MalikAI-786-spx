@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-22T14:03:08.449556+00:00",
+  "generated_at": "2026-12-23T14:02:56.480558+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
@@ -703,12 +703,12 @@
   "published_record": {
     "basis": "SYNTHETIC — 1 lot of each published spread held to the close; credit = published target (20% of width if unstated); not real fills; intraday stops ignored",
     "first_date": "2026-08-18",
-    "last_date": "2026-12-17",
-    "setups": 39,
-    "wins": 37,
+    "last_date": "2026-12-22",
+    "setups": 40,
+    "wins": 38,
     "losses": 1,
-    "net_synthetic_pnl_1lot": 29000.0,
-    "gross_wins": 33800.0,
+    "net_synthetic_pnl_1lot": 29800.0,
+    "gross_wins": 34600.0,
     "gross_losses": -4800.0,
     "max_drawdown": 4800.0,
     "loss_days": [
@@ -1068,25 +1068,34 @@
         "spx_close": 7196.6,
         "synthetic_pnl_1lot": 1000.0,
         "evidence_ref": "gmail:1a28451db0e765cb"
+      },
+      {
+        "date": "2026-12-22",
+        "structure": "bear_call_spread",
+        "short_strike": 7385.0,
+        "long_strike": 7425.0,
+        "spx_close": 7318.07,
+        "synthetic_pnl_1lot": 800.0,
+        "evidence_ref": "gmail:1a29e114d4acf315"
       }
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261221-080",
-    "date": "2026-12-21",
-    "bias_score": "0.25",
-    "bias_label": "STAND-DOWN",
-    "stand_down": "true",
-    "structure": "stand-down",
-    "disciplined_pnl": "0.0",
-    "counterfactual_pnl": "",
-    "model_verdict": "STAND-DOWN",
-    "direction_verdict": "N/A",
-    "structure_verdict": "N/A",
-    "evidence_status": "VERIFIED",
-    "evidence_ref": "gmail:1a298eb2842ba467",
+    "record_id": "acct-20261222-081",
+    "date": "2026-12-22",
+    "bias_score": "-0.32",
+    "bias_label": "LEAN BEARISH",
+    "stand_down": "false",
+    "structure": "bear_call_spread",
+    "disciplined_pnl": "800.0",
+    "counterfactual_pnl": "800.0",
+    "model_verdict": "WON",
+    "direction_verdict": "HIT",
+    "structure_verdict": "HIT",
+    "evidence_status": "PARTIAL",
+    "evidence_ref": "gmail:1a29e114d4acf315",
     "correction_of": "",
-    "notes": "Composite +0.25 inside neutral band. No trade. SPX closed 7,349.16 (+0.65 pct; range 7,316.62-7,366.67)."
+    "notes": "Bear Call 7385/7425 (width 40), credit target 8.0, composite -0.32 low conviction, half size. SPX closed 7,318.07 (-0.42 pct; range 7,277.36-7,322.54); high stayed below the 7,349 gap-fill and 62 pts under the short call."
   },
-  "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
+  "diagnosis": "Execution evidence is incomplete; the model result is not included in verified statistics."
 }
