@@ -42,54 +42,62 @@ outcome, updates the running ledger, and drafts a close-of-day email.
 
 ## Tech stack
 
-- **Python 3.9+** — model, ledger, report rendering
-- **bash** — orchestration, bootstrap, scheduled wrappers
-- **Gmail OAuth** — drafting morning and close emails (drafts only, no auto-send)
-- **GitHub Actions** — daily dashboard sync and integrity audits
-- **GitHub Pages** — public dashboard
-- **launchd** (macOS) — scheduling at 9:00 AM and 4:15 PM ET
+- **Python** — the trackers, the ledger utilities, and a standard-library-only
+  analytics package
+- **bash** — the pre-flight check that runs before the morning pipeline
+- **Claude Code skills** — the morning, close, accountability and portfolio
+  procedures are written as versioned skill files under `scripts/`
+- **GitHub Actions** — an integrity audit over the ledger, and a manual-only
+  sync to the dashboard repository
+- **GitHub Pages** — the public dashboard, published from
+  [index007.html](https://github.com/MalikAI-786/index007.html)
 
-## Quick start
+## Running it offline
 
 ```bash
-git clone git@github.com:malikai-786/MalikAI-786-spx.git
+git clone https://github.com/MalikAI-786/MalikAI-786-spx.git
 cd MalikAI-786-spx
 
-./deploy/bootstrap.sh "$HOME"          # idempotent, paranoid by default
+# Weekly outlook against the synthetic fixture — no market-data host needed
+python scripts/portfolio_track.py --fixture tests/fixtures/prices.json --dry-run
 
-cp scripts/.env.example scripts/.env   # then edit — .gitignore covers it
-python scripts/setup_gmail_oauth.py
-
-./scripts/install_launchd.sh           # schedule
-
-python scripts/run_morning.py --dry-run
-python scripts/run_close.py   --dry-run
+# Rebuild the public accountability summary from the append-only ledger
+python scripts/accountability_track.py build
 ```
 
-Full setup, including Pages and the cross-repo deploy key, is in
-[`deploy/GITHUB-SETUP.md`](deploy/GITHUB-SETUP.md).
+`tests/fixtures/prices.json` is a seeded synthetic series, not market data.
+Account setup for the two repositories is in
+[`GITHUB-SETUP.md`](GITHUB-SETUP.md).
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `skill/` | `SKILL.md` and supporting files used by Claude Code |
-| `scripts/` | The morning and close pipelines, calibration, rendering, publishing |
-| `ledger/` | Append-only P&L and signal ledger |
-| `audits/` | Integrity anchors and the ethics and regulatory review memo |
-| `sources/` | The five-bucket source manifest and daily raw responses |
-| `docs/` | Methodology, and how the rolling ledger feeds next-day calibration |
-| `SPX-Reports/` | Daily morning and close reports |
-| `dashboard/` | JSON synced to the public dashboard |
+| `scripts/` | The skill files, the close, accountability, portfolio and lessons-learned trackers, and the pre-flight check |
+| `analytics/` | Risk metrics and a correlated Monte Carlo, ported from my 2021 Columbia FinTech coursework |
+| `ledger/` | Append-only signal, paper P&L and accountability ledgers |
+| `sources/` | Adapters, model cards and an agreement index for three AI peer sources. **Placeholder wiring** — all three abstain until they are switched on |
+| `audits/` | The self-audit memo behind the v5.0 redesign |
+| `docs/` | Ledger and portfolio schemas, analytics provenance, the proposed daily risk controls |
+| `portfolio/` | The outlook basket — tickers and percentage weights only |
+| `SPX-Reports/` | Dated morning and close reports |
+| `dashboard/` | The performance page and the public-safe JSON behind it |
+| `tests/fixtures/` | The synthetic price series used for offline runs |
 
 ## Documentation
 
-- [`docs/methodology.md`](docs/methodology.md) — the model, the five buckets, the
-  calibration overlay, and the limits of the approach
-- [`audits/audit-memo-v5.md`](audits/audit-memo-v5.md) — ethics and regulatory
-  review, including why this is educational research and not investment advice
-- [`docs/self-improving-loop.md`](docs/self-improving-loop.md) — how outcomes
-  feed back into calibration
+- [`audits/AUDIT-MEMO-v5.0.md`](audits/AUDIT-MEMO-v5.0.md) — the self-audit of
+  v4.1 that produced the v5.0 redesign
+- [`docs/LEDGER-SCHEMA.md`](docs/LEDGER-SCHEMA.md) — every ledger column and the
+  invariants enforced on it
+- [`docs/PORTFOLIO-SCHEMA.md`](docs/PORTFOLIO-SCHEMA.md) — the weekly outlook:
+  what goes in, what is public, what is never committed
+- [`docs/ANALYTICS-PROVENANCE.md`](docs/ANALYTICS-PROVENANCE.md) — which
+  notebook each number traces back to
+- [`docs/daily-risk-control-v1.md`](docs/daily-risk-control-v1.md) — proposed
+  risk and publication gates; paper trading only
+- [`sources/README.md`](sources/README.md) — why the AI peers replaced the
+  human ones, and their current status
 
 ## License
 
