@@ -1,14 +1,14 @@
 {
   "schema_version": "2.0.0",
-  "generated_at": "2026-12-29T14:03:16.598711+00:00",
+  "generated_at": "2026-12-30T14:03:13.800734+00:00",
   "public_safe": true,
   "actual_portfolio_disclosure": "PRIVATE_TRACKING_ACTIVE_NO_POSITION_LEVEL_PUBLICATION",
   "summary": {
-    "verified_days": 49,
+    "verified_days": 50,
     "verified_cumulative_pnl": 120.0,
     "wins": 1,
     "losses": 1,
-    "stand_downs": 40,
+    "stand_downs": 41,
     "flat_non_stand_downs": 2,
     "win_rate": 0.5,
     "avg_win": 300.0,
@@ -283,6 +283,12 @@
         "pnl": 0.0,
         "cumulative": 120.0,
         "record_id": "acct-20261224-083"
+      },
+      {
+        "date": "2026-12-29",
+        "pnl": 0.0,
+        "cumulative": 120.0,
+        "record_id": "acct-20261229-085"
       }
     ],
     "history": [
@@ -726,6 +732,15 @@
         "direction_verdict": "N/A",
         "structure_verdict": "N/A",
         "disciplined_pnl": 0.0
+      },
+      {
+        "date": "2026-12-29",
+        "bias_score": -0.05,
+        "bias_label": "STAND-DOWN",
+        "stand_down": true,
+        "direction_verdict": "N/A",
+        "structure_verdict": "N/A",
+        "disciplined_pnl": 0.0
       }
     ],
     "coverage_note": "Historical backfill is incomplete; cumulative figures include VERIFIED evidence rows only and are not yet the full published-email history."
@@ -1120,21 +1135,21 @@
     ]
   },
   "latest_effective_result": {
-    "record_id": "acct-20261228-084",
-    "date": "2026-12-28",
-    "bias_score": "-0.32",
-    "bias_label": "LEAN BEARISH",
-    "stand_down": "false",
-    "structure": "bear_call_spread",
-    "disciplined_pnl": "800.0",
-    "counterfactual_pnl": "800.0",
-    "model_verdict": "WON",
-    "direction_verdict": "HIT",
-    "structure_verdict": "HIT",
-    "evidence_status": "PARTIAL",
-    "evidence_ref": "gmail:1a2bcf7993757896",
+    "record_id": "acct-20261229-085",
+    "date": "2026-12-29",
+    "bias_score": "-0.05",
+    "bias_label": "STAND-DOWN",
+    "stand_down": "true",
+    "structure": "stand-down",
+    "disciplined_pnl": "0.0",
+    "counterfactual_pnl": "",
+    "model_verdict": "STAND-DOWN",
+    "direction_verdict": "N/A",
+    "structure_verdict": "N/A",
+    "evidence_status": "VERIFIED",
+    "evidence_ref": "gmail:1a2c21dc3ab1e108",
     "correction_of": "",
-    "notes": "Bear Call 7465/7505 (width 40), credit target 8.0, composite -0.32 low conviction, half size. SPX closed 7,418.97 (-0.16 pct; range 7,379.10-7,422.55); never reached the 7,431 gap-fill, high 42 pts under the short call."
+    "notes": "Composite -0.05 inside neutral band; no structure published. SPX closed 7,393.40 (-0.35 pct)."
   },
-  "diagnosis": "Execution evidence is incomplete; the model result is not included in verified statistics."
+  "diagnosis": "Stand-down preserved the model's no-exposure rule. The ledger correctly records $0 rather than retrofitting a trade after the fact."
 }
