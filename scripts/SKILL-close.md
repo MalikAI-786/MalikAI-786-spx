@@ -504,7 +504,7 @@ different deterministic draw so morning and close don't always share a
 quote. v5.0 default pool (5 entries):
 
 1. *"Do not let your difficulty in finding the right path stop you from walking it."*
-2. *"The strongest among you is the one who controls his anger."*
+2. *"Opportunities pass away like clouds, so make use of good opportunities."*
 3. *"Patience is of two kinds: patience over what pains you, and patience against what you covet."*
 4. *"He who knows himself knows his Lord."*
 5. *"The best wealth is the abandoning of desires."*
